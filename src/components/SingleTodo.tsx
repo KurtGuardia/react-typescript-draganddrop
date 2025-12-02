@@ -1,9 +1,4 @@
-import {
-  SetStateAction,
-  useEffect,
-  useRef,
-  useState,
-} from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Todo } from '../model'
 import './styles.css'
 import { AiFillEdit, AiFillDelete } from 'react-icons/ai'
