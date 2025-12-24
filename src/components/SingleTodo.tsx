@@ -3,17 +3,17 @@ import { Todo } from '../model'
 import './styles.css'
 import { AiFillEdit, AiFillDelete } from 'react-icons/ai'
 import { MdDone } from 'react-icons/md'
+import { Actions } from '../App'
 
 interface Props {
   todo: Todo
   todos: Todo[]
-  setTodos: React.Dispatch<React.SetStateAction<Todo[]>>
+  dispatch: React.Dispatch<Actions>
 }
 
 export default function SingleTodo({
   todo,
-  todos,
-  setTodos,
+  dispatch,
 }: Props) {
   const [edit, setEdit] = useState<boolean>(false)
   const [editTodo, setEditTodo] = useState<string>(
@@ -24,27 +24,19 @@ export default function SingleTodo({
   useEffect(() => inputRef.current?.focus(), [edit])
 
   const handleDone = (id: number) => {
-    setTodos(
-      todos.map((todo) =>
-        todo.id === id
-          ? { ...todo, isDone: !todo.isDone }
-          : todo,
-      ),
-    )
+    dispatch({ type: 'done', payload: id })
   }
 
   const handleDelete = (id: number) => {
-    setTodos(todos.filter((todo) => todo.id !== id))
+    dispatch({ type: 'remove', payload: id })
   }
 
   const handleEdit = (e: React.FormEvent, id: number) => {
     e.preventDefault()
-
-    setTodos(
-      todos.map((todo) =>
-        todo.id === id ? { ...todo, todo: editTodo } : todo,
-      ),
-    )
+    dispatch({
+      type: 'edit',
+      payload: { id, todo: editTodo },
+    })
     setEdit(false)
   }
 
